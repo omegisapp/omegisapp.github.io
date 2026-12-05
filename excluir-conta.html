@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Excluir conta · Omegis</title>
+<meta name="description" content="Como excluir a sua conta do Omegis e os dados ligados a ela.">
+<style>
+  :root {
+    --bg: #f7f9fc; --fg: #14202e; --mut: #5a6878; --card: #ffffff; --line: #dde4ec;
+    --acc: #0b6bb8; --acc-bg: #e6f2fb; --warn-bg: #fff6e0; --warn-line: #f0d48a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a1220; --fg: #e4edf6; --mut: #9aabbd; --card: #111c2e; --line: #22324a;
+      --acc: #9fd8f2; --acc-bg: #13263d; --warn-bg: #2a2412; --warn-line: #5c4b1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 11px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(135deg, #0b2a4a, #13406e); color: #cdefff; font-weight: 800; font-size: 20px;
+  }
+  .brand { font-weight: 700; letter-spacing: .02em; }
+  .brand a { color: inherit; text-decoration: none; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 18px 0 4px; }
+  h2 { font-size: 1.3rem; margin: 36px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--acc); }
+  .mut { color: var(--mut); }
+  .small { font-size: .9rem; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+  .box.acc { background: var(--acc-bg); border-color: transparent; }
+  .box.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+  .box > :last-child { margin-bottom: 0; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 12px; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--acc-bg); color: var(--acc); font-weight: 700; display: grid; place-items: center; font-size: .9rem;
+  }
+  .btn {
+    display: inline-block; padding: 10px 16px; border-radius: 10px; background: var(--acc); color: var(--bg);
+    font-weight: 700; text-decoration: none;
+  }
+  .tbl { width: 100%; overflow-x: auto; margin: 12px 0 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: .94rem; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+  @media (max-width: 600px) { th, td { padding: 7px 4px; font-size: .84rem; } .tbl { margin-left: -4px; margin-right: -4px; width: calc(100% + 8px); } }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; background: var(--card); }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--mut); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="logo" aria-hidden="true">Ω</div>
+  <div class="brand"><a href="index.html">Omegis</a></div>
+</header>
+
+<h1>Excluir sua conta do Omegis</h1>
+<p class="mut">App: <b>Omegis</b> · Desenvolvedor: Omegis · Atualizado em 04/12/2026</p>
+
+<p>Você pode excluir a sua conta e os dados ligados a ela quando quiser, pelo app ou sem ele. A exclusão é definitiva: depois não dá para recuperar.</p>
+
+<div class="box acc">
+  <p><b>Antes de excluir:</b> se quiser guardar uma cópia, exporte um backup em Ajustes → Dados &amp; Privacidade → <b>Exportar backup criptografado</b>.</p>
+</div>
+
+<h2>Pelo app (mais rápido)</h2>
+<ol class="steps">
+  <li>Abra o <b>Omegis</b> e entre na conta que quer excluir.</li>
+  <li>Toque em <b>Ajustes</b> → <b>Perfil &amp; Conta</b> → <b>Excluir conta</b>.</li>
+  <li>Leia o aviso e confirme a exclusão.</li>
+  <li>Pronto: o seu login, os dados da conta na nuvem e os dados daquele aparelho são apagados na hora.</li>
+</ol>
+<p class="small mut">Funciona no celular e no Omegis para PC. Se aparecer que a exclusão pelo app ainda não está disponível, use o pedido por e-mail abaixo.</p>
+
+<h2>Sem o app (por e-mail)</h2>
+<ol class="steps">
+  <li>Envie um e-mail para <a href="mailto:omegisapp@gmail.com?subject=Excluir%20conta">omegisapp@gmail.com</a> <b>a partir do e-mail Google que você usa para entrar no Omegis</b>.</li>
+  <li>No assunto, escreva <b>Excluir conta</b>. Não precisa explicar o motivo.</li>
+  <li>Se o pedido vier de outro endereço, vamos pedir uma confirmação simples de que a conta é sua, para ninguém apagar a conta de outra pessoa.</li>
+  <li>Excluímos a conta em até <b>30 dias</b> e respondemos confirmando.</li>
+</ol>
+<p><a class="btn" href="mailto:omegisapp@gmail.com?subject=Excluir%20conta">Enviar pedido por e-mail</a></p>
+
+<h2>O que é apagado</h2>
+<div class="tbl">
+<table>
+  <thead><tr><th>Dado</th><th>O que acontece</th></tr></thead>
+  <tbody>
+    <tr><td>Seu login (nome, e-mail, foto e identificador da conta Google no Omegis)</td><td>Apagado</td></tr>
+    <tr><td>Dados do app na nuvem: missões, progresso, finanças, transações, treinos, corridas, saúde, diário, leituras, ajustes</td><td>Apagados</td></tr>
+    <tr><td>Tempo de uso enviado pelo Omegis para PC</td><td>Apagado</td></tr>
+    <tr><td>Registro de plano/assinatura e contagens de uso da IA</td><td>Apagados</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Quando:</b> pelo app, na hora; por e-mail, em até 30 dias. Cópias de segurança automáticas do provedor de nuvem são substituídas e somem após um período curto.</p>
+
+<h2>O que pode ser mantido</h2>
+<ul>
+  <li><b>Dados em outros aparelhos:</b> o que está salvo nos outros celulares ou PCs fica lá até você usar "Sair e apagar" no app ou desinstalar o Omegis. Nós não temos acesso a esses dados.</li>
+  <li><b>Rastreadores privados (ciclo e recaída):</b> ficam só no aparelho, nunca na nuvem, então não há cópia nossa para apagar. São apagados ao excluir a conta naquele aparelho, ao usar "Sair e apagar", ao desativar o rastreador (Ajustes → Privado) ou ao desinstalar o Omegis. Em outros aparelhos, ficam lá até uma dessas ações.</li>
+  <li><b>Estatísticas anônimas de uso:</b> não são ligadas à sua conta, então não há como identificá-las para apagar; são descartadas em até 400 dias (sugestões escritas, em até 2 anos).</li>
+  <li><b>Obrigações legais:</b> registros técnicos de acesso (endereço IP, data e hora) podem ser guardados pelo prazo exigido pelo Marco Civil da Internet (6 meses), e a troca de e-mails do seu pedido, para comprovar que ele foi atendido. Fora isso, não guardamos nada.</li>
+  <li><b>Bancos conectados (Pluggy/Open Finance):</b> a conexão fica na sua conta da Pluggy. Para encerrar, apague a conexão lá e revogue a autorização no app do seu banco (Open Finance → autorizações).</li>
+  <li><b>Login com Google:</b> para tirar o acesso do Omegis da sua Conta Google, vá em myaccount.google.com → Segurança → Apps e serviços de terceiros.</li>
+</ul>
+
+<h2>Assinaturas</h2>
+<p>Excluir a conta <b>não cancela</b> assinaturas feitas pela Google Play. Se você tiver uma, cancele antes na <b>Play Store</b> → seu perfil → <b>Pagamentos e assinaturas</b> → <b>Assinaturas</b>.</p>
+
+<h2>Dúvidas</h2>
+<p>Fale com a gente: <a href="mailto:omegisapp@gmail.com">omegisapp@gmail.com</a>. Mais detalhes na <a href="privacidade.html">Política de Privacidade</a>.</p>
+
+<footer>
+  <p>Omegis · <a href="index.html">Início</a> · <a href="privacidade.html">Política de Privacidade</a></p>
+</footer>
+
+</div>
+</body>
+</html>
