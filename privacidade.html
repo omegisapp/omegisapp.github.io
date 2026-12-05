@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Política de Privacidade · Omegis</title>
+<meta name="description" content="Como o Omegis trata os seus dados pessoais, em linguagem simples (LGPD).">
+<style>
+  :root {
+    --bg: #f7f9fc; --fg: #14202e; --mut: #5a6878; --card: #ffffff; --line: #dde4ec;
+    --acc: #0b6bb8; --acc-bg: #e6f2fb; --warn-bg: #fff6e0; --warn-line: #f0d48a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a1220; --fg: #e4edf6; --mut: #9aabbd; --card: #111c2e; --line: #22324a;
+      --acc: #9fd8f2; --acc-bg: #13263d; --warn-bg: #2a2412; --warn-line: #5c4b1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 11px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(135deg, #0b2a4a, #13406e); color: #cdefff; font-weight: 800; font-size: 20px;
+  }
+  .brand { font-weight: 700; letter-spacing: .02em; }
+  .brand a { color: inherit; text-decoration: none; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 18px 0 4px; }
+  h2 { font-size: 1.3rem; margin: 40px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+  h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--acc); }
+  .mut { color: var(--mut); }
+  .small { font-size: .9rem; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+  .box.acc { background: var(--acc-bg); border-color: transparent; }
+  .box.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+  .box > :last-child { margin-bottom: 0; }
+  nav.toc ol { columns: 2; column-gap: 28px; margin: 0; }
+  nav.toc li { break-inside: avoid; margin-bottom: 4px; }
+  @media (max-width: 600px) { nav.toc ol { columns: 1; } h1 { font-size: 1.6rem; } }
+  .tbl { width: 100%; overflow-x: auto; margin: 12px 0 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: .94rem; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+  @media (max-width: 600px) { th, td { padding: 7px 4px; font-size: .84rem; } .tbl { margin-left: -4px; margin-right: -4px; width: calc(100% + 8px); } }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; background: var(--card); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--mut); }
+  @media print { body { background: #fff; color: #000; } .box, th { background: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="logo" aria-hidden="true">Ω</div>
+  <div class="brand"><a href="index.html">Omegis</a></div>
+</header>
+
+<h1>Política de Privacidade do Omegis</h1>
+<p class="mut">Última atualização: 04/12/2026 · Vale para o app Omegis para Android, o Omegis para PC (Windows) e a versão para navegador.</p>
+
+<div class="box acc">
+  <p><b>Resumo em poucas linhas</b></p>
+  <ul>
+    <li>O Omegis funciona <b>sem conta</b>: nesse caso os seus dados ficam só no seu aparelho (só as estatísticas anônimas de uso saem, e você pode desligá-las, <a href="#estatisticas">seção 13</a>).</li>
+    <li>Se você <b>entrar com Google</b>, seus dados do app são guardados na nuvem (Supabase) para sincronizar celular, PC e navegador. Com o <b>Cofre criptografado</b> ligado, eles são cifrados no aparelho antes de sair, e nem nós conseguimos lê-los.</li>
+    <li>Recursos sensíveis (leitura de notificações, tempo de uso, saúde, localização, contatos, agenda) são <b>opcionais</b>, só ligam se você permitir e podem ser desligados a qualquer momento.</li>
+    <li><b>Não temos anúncios, não usamos rastreadores ou ferramentas de análise de terceiros e não vendemos dados.</b> O app envia só estatísticas anônimas de uso para nós mesmos, e você pode desligá-las (<a href="#estatisticas">seção 13</a>).</li>
+    <li>Você pode <b>excluir sua conta</b> no app (Ajustes → Perfil &amp; Conta → Excluir conta) ou pela página <a href="excluir-conta.html">Excluir conta</a>.</li>
+  </ul>
+</div>
+
+<nav class="toc box" aria-label="Sumário">
+  <p><b>Sumário</b></p>
+  <ol>
+    <li><a href="#quem">Quem é o responsável</a></li>
+    <li><a href="#dados">Quais dados tratamos</a></li>
+    <li><a href="#nao">O que não fazemos</a></li>
+    <li><a href="#finalidades">Para que usamos e bases legais</a></li>
+    <li><a href="#onde">Onde os dados ficam</a></li>
+    <li><a href="#compartilhamento">Com quem compartilhamos</a></li>
+    <li><a href="#internacional">Transferência internacional</a></li>
+    <li><a href="#retencao">Por quanto tempo guardamos</a></li>
+    <li><a href="#seguranca">Segurança</a></li>
+    <li><a href="#notificacoes">Leitura de notificações</a></li>
+    <li><a href="#saude">Dados de saúde (Health Connect)</a></li>
+    <li><a href="#permissoes">Permissões do Android</a></li>
+    <li><a href="#estatisticas">Estatísticas anônimas de uso</a></li>
+    <li><a href="#direitos">Seus direitos</a></li>
+    <li><a href="#excluir">Como excluir a conta</a></li>
+    <li><a href="#criancas">Idade mínima</a></li>
+    <li><a href="#mudancas">Mudanças nesta política</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ol>
+</nav>
+
+<h2 id="quem">1. Quem é o responsável pelos seus dados</h2>
+<p>O controlador dos dados pessoais tratados pelo Omegis, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018), é:</p>
+<div class="box">
+  <p><b>Omegis</b><br>
+  E-mail: <a href="mailto:omegisapp@gmail.com">omegisapp@gmail.com</a></p>
+  <p>Encarregado pelo tratamento de dados (DPO): o próprio responsável (Omegis), pelo e-mail acima.</p>
+</div>
+<p><b>Servidor próprio:</b> o Omegis permite que você use o seu próprio projeto Supabase (Ajustes → Nuvem). Nesse caso, os dados da nuvem vão para o servidor que <b>você</b> escolheu e quem responde por ele é você, não nós.</p>
+
+<h2 id="dados">2. Quais dados tratamos</h2>
+<p>O Omegis é um app de organização pessoal: missões e hábitos com progresso estilo RPG, finanças, treinos, leitura, diário e foco. Abaixo está tudo o que o app trata, separado por recurso. Os recursos marcados como <b>opcional</b> só funcionam se você ligar e der a permissão.</p>
+
+<h3>2.1 O que você mesmo registra</h3>
+<p>Missões, XP e atributos, metas e sonhos, diário, livros e páginas lidas, treinos e exercícios, corridas, composição corporal, transações, orçamentos, metas financeiras, investimentos que você anota, lembretes e ajustes do app. Também os arquivos que você escolhe importar (extratos OFX/CSV, backups e áudios para os sons de foco), que são lidos e ficam no aparelho.</p>
+
+<h3>2.2 Conta Google (opcional)</h3>
+<p>Ao tocar em <b>Entrar com Google</b>, o login é feito pelo Supabase Auth com o Google. Recebemos o seu <b>nome, e-mail, foto de perfil</b> e um <b>identificador da conta</b>. Não recebemos a sua senha do Google nem acesso ao seu Gmail, Drive ou outros serviços. A foto de perfil é carregada direto dos servidores do Google, que recebem o endereço IP do aparelho.</p>
+
+<h3>2.3 Avisos de bancos e apps de compra (opcional)</h3>
+<p>Com a permissão de <b>acesso às notificações</b>, o Omegis lê avisos que mostram valores em reais (por exemplo "Compra aprovada R$ 45,90") para lançar gastos e entradas sozinho. Detalhes na <a href="#notificacoes">seção 10</a>.</p>
+
+<h3>2.4 Tempo de uso dos apps (opcional)</h3>
+<p>Com o <b>acesso ao uso</b>, o app calcula quanto tempo cada app ficou aberto por dia (nome do app e minutos, até 20 apps por dia). Não vemos o que você faz dentro dos apps. Também consultamos a lista de apps instalados para mostrar nomes e ícones e para você escolher apps no modo foco.</p>
+<p><b>Estimativa de sono (opcional, desligada por padrão):</b> se você ativar, o app estima seu sono pelos horários em que o celular ficou parado à noite, usando só os horários em que a tela ligou, desligou e foi desbloqueada (nunca quais apps foram abertos). Esses horários são processados no aparelho e descartados; fica guardado só o resultado de cada noite (hora de dormir, hora de acordar, minutos e confiança).</p>
+
+<h3>2.5 Modo foco (opcional)</h3>
+<ul>
+  <li><b>Notificações:</b> durante uma sessão de foco, avisos de apps fora da sua lista são adiados e voltam no fim. Para isso o app olha o app de origem e, em WhatsApp, Telegram e SMS, o nome ou número de quem enviou, só para comparar com os contatos que você liberou. Guardamos apenas contagens (quantos avisos foram adiados e de quais apps).</li>
+  <li><b>Contatos:</b> se você permitir, o app consulta a agenda do aparelho para reconhecer quem está ligando ou mandando mensagem (favoritos, contatos liberados, números desconhecidos). A agenda não é copiada; só ficam salvos os contatos que você adicionou à lista de liberados (nome e número).</li>
+  <li><b>Ligações:</b> se você der ao Omegis o papel de triagem de chamadas, durante o foco as ligações de fora da lista tocam em silêncio e aparecem como perdidas. Nenhuma ligação é recusada, gravada ou guardada pelo app.</li>
+  <li><b>Sobreposição a outros apps:</b> se você ligar "bloquear apps", a tela "Volte ao foco" aparece por cima dos apps que você marcou como distrativos.</li>
+</ul>
+
+<h3>2.6 Saúde e atividade física (opcional)</h3>
+<p>Leitura do Health Connect: passos, distância, exercícios, velocidade, frequência cardíaca, sono, calorias, peso, altura e gordura corporal. Detalhes na <a href="#saude">seção 11</a>. Também lemos avisos de apps de academia (como TotalPass, Wellhub/Gympass e Smart Fit) para registrar check-ins e aulas como treinos.</p>
+
+<h3>2.7 Localização (opcional, só durante a corrida)</h3>
+<p>Quando você toca em <b>Correr agora</b>, o GPS é usado enquanto a corrida dura, para medir distância, ritmo e o trajeto. O trajeto (até 300 pontos) fica salvo no histórico daquela corrida. O app <b>não</b> usa localização em segundo plano nem fora das corridas.</p>
+
+<h3>2.8 Agenda do celular (opcional)</h3>
+<p>Com a permissão de agenda, o Omegis lê suas agendas e eventos para mostrá-los junto das missões e, se você ligar, cria eventos (por exemplo, registro de missões feitas ou treinos) na agenda que você escolher. Só os eventos criados pelo app são alterados ou apagados por ele.</p>
+
+<h3>2.9 Bancos via Open Finance / Pluggy (opcional)</h3>
+<p>Se você conectar um banco, o app usa a <b>Pluggy</b> com as <b>suas próprias credenciais de API da Pluggy</b> (Client ID e Client Secret, informados por você). A tela de conexão abre separada do app, sem acesso aos seus dados. O Omegis recebe apenas leitura de contas, saldos e transações (dos últimos 120 dias, a cada sincronização) e <b>não consegue fazer pagamentos</b>. Usuário e senha do banco, quando pedidos, vão para a Pluggy ou para o próprio banco, nunca para nós.</p>
+
+<h3>2.10 Omegis para PC (opcional)</h3>
+<ul>
+  <li><b>Tempo de uso do computador:</b> nome de cada programa e minutos de uso por dia, além do nome do computador e de um identificador da instalação. Nunca títulos de janelas, sites visitados ou conteúdo. O PC guarda 120 dias localmente; se você entrar com a conta no PC, os últimos 30 dias são enviados à nuvem a cada 10 minutos (com o cofre ligado, só cifrados).</li>
+  <li><b>Conexão com o celular pelo Wi-Fi:</b> o PC conversa direto com o celular na sua rede local, com pareamento por código e conexão criptografada. Esses dados não passam pela internet nem por nossos servidores.</li>
+</ul>
+
+<h3>2.11 Lembretes, widgets e bloqueio</h3>
+<ul>
+  <li><b>Alertas:</b> lembretes são notificações locais, agendadas no próprio aparelho, sem servidor.</li>
+  <li><b>Widgets:</b> mostram na tela inicial dados que você escolheu (missões, gastos, sequência). Você pode ocultar valores até usar a digital.</li>
+  <li><b>Bloqueio por digital/rosto/PIN:</b> a verificação é feita pelo Android. O Omegis recebe só "deu certo" ou "não deu"; nenhum dado biométrico chega ao app.</li>
+</ul>
+
+<h3>2.12 Dados técnicos</h3>
+<ul>
+  <li>Imagens de exercícios do catálogo podem ser baixadas do GitHub (repositório público <i>free-exercise-db</i>) e ficam guardadas no aparelho. Como em qualquer acesso à internet, o GitHub recebe o endereço IP do seu aparelho.</li>
+  <li>Os servidores que usamos (Supabase) registram dados técnicos de acesso, como endereço IP, data e hora, por segurança e funcionamento.</li>
+  <li><b>Calendário por link (Modo Estudante):</b> se você colar um link de calendário (ICS) da escola ou de outro serviço, o app baixa esse calendário direto do site escolhido por você, que recebe o IP do aparelho.</li>
+</ul>
+
+<h3>2.13 Recursos com inteligência artificial (opcionais, desligados nesta versão)</h3>
+<p>O Omegis tem três recursos com IA, que dependem de conta Google e de plano pago e <b>não estão ativos nesta versão do app</b>: hoje nenhum dado é enviado a serviços de IA, e o plano de treino é montado no próprio aparelho, pelo questionário. Quando forem liberados, o provedor será a <b>Anthropic</b> (modelos Claude), e funcionarão assim:</p>
+<ul>
+  <li><b>Treino montado com IA</b>: só quando você toca em "Montar com IA" e depois de aceitar o consentimento. Vão o idioma, as respostas do questionário (objetivo, experiência, dias e minutos por semana, equipamentos, regiões do corpo com dor ou limitação e se alguma resposta da triagem de saúde PAR-Q foi "sim"), o texto opcional que você escrever (até 500 caracteres, sem e-mails, telefones ou links) e, ao renovar o plano, um resumo de semanas e adesão aos treinos.</li>
+  <li><b>Foco de estudo com IA:</b> só quando você pede. Vão o idioma e até 12 matérias, cada uma com nome, média, nota desejada, % de acertos e dias até a próxima prova.</li>
+  <li><b>Categorização automática de gastos:</b> só se você ligar a opção. No máximo uma vez por dia, vão o idioma e até 30 nomes de lojas/empresas (sem números) de compras ainda sem categoria. Nunca valores, datas, contas ou nomes de pessoas.</li>
+</ul>
+<p>Em todos eles: só vai o mínimo necessário, sempre <b>por meio do nosso servidor</b> (o app não fala direto com o provedor), e você é identificado perante o provedor apenas por um código derivado da sua conta (hash com "sal"), sem nome nem e-mail. <b>Nunca</b> vão: nome, e-mail, diário, valores e transações, localização, dados do Health Connect e os rastreadores privados (seção 2.14). Nosso servidor guarda só contagens de uso (quantos pedidos e o tamanho deles no mês), não o texto do pedido nem da resposta. Pelos termos comerciais da API da Anthropic, os dados enviados pela API não são usados para treinar os modelos dela; ela pode mantê-los por um período limitado, conforme as políticas dela. Você pode recusar ou desligar a IA quando quiser; o app continua funcionando sem ela.</p>
+
+<h3>2.14 Rastreadores privados: ciclo menstrual e recaída (opcionais)</h3>
+<p>O Omegis tem dois rastreadores opcionais, desligados por padrão: o <b>ciclo menstrual</b> (dias e fluxo da menstruação, sintomas, humor e energia e, só se você ligar, muco, temperatura, testes de ovulação, método contraceptivo e atividade sexual) e a <b>recaída</b>, para quem quer parar ou reduzir um hábito (os hábitos escolhidos, dias limpos e de uso, quantidades, gastos, gatilhos, vontades e notas). A LGPD considera esses dados sensíveis (saúde e vida sexual). Por isso:</p>
+<ul>
+  <li>cada rastreador só é ativado com o seu <b>consentimento específico</b>, numa tela própria, com caixa de seleção; a atividade sexual e o conteúdo adulto pedem um aceite a mais. O registro do aceite fica no próprio aparelho;</li>
+  <li>os dados ficam <b>só no seu aparelho</b>, numa área separada: não vão para a nuvem, para o PC, para o backup comum, para widgets, para a IA nem para anúncios. Nesta versão os rastreadores funcionam só no app para Android;</li>
+  <li>as notificações desses rastreadores mostram só um texto neutro ("Lembrete"), e a tela fica protegida contra capturas enquanto a área privada está aberta; você pode exigir digital/PIN para abri-la;</li>
+  <li>o que aparece fora da área privada é só o XP ganho, com a descrição "Registro privado";</li>
+  <li>você pode <b>exportar</b> (com senha, por padrão) e <b>apagar</b> os dados de cada rastreador em Ajustes → Privado, a qualquer momento. Desativar um rastreador apaga os dados dele. Como nada vai para a nuvem, se você perder o celular sem exportar, esses dados se perdem;</li>
+  <li>as estimativas do ciclo são só informativas: <b>não</b> servem como método contraceptivo nem como diagnóstico.</li>
+</ul>
+
+<h2 id="nao">3. O que não fazemos</h2>
+<ul>
+  <li>Não exibimos anúncios e não usamos SDKs de publicidade.</li>
+  <li>Não usamos ferramentas de análise, rastreamento ou relatórios de erro de terceiros.</li>
+  <li>Não vendemos, alugamos ou trocamos seus dados.</li>
+  <li>Não usamos seus dados para decisões de crédito, seguros ou emprego, nem para criar perfis de marketing.</li>
+  <li>Não gravamos ligações e não guardamos o texto de notificações de mensagens (WhatsApp, Telegram, SMS, e-mail).</li>
+  <li>Não guardamos sua senha do Google, do banco ou do cofre.</li>
+</ul>
+
+<h2 id="finalidades">4. Para que usamos os dados e com base em quê</h2>
+<p>Cada uso tem uma base legal da LGPD (art. 7º e, para dados de saúde, art. 11):</p>
+<div class="tbl">
+<table>
+  <thead><tr><th>Finalidade</th><th>Dados</th><th>Base legal</th></tr></thead>
+  <tbody>
+    <tr><td>Fazer o app funcionar: missões, progresso, finanças, treinos, diário, foco, widgets</td><td>O que você registra (2.1), ajustes</td><td>Execução de contrato (art. 7º, V)</td></tr>
+    <tr><td>Conta e sincronização entre aparelhos</td><td>Nome, e-mail, foto, identificador, dados do app</td><td>Execução de contrato (art. 7º, V)</td></tr>
+    <tr><td>Lançar gastos a partir de avisos de bancos</td><td>Notificações com valores dos apps que você escolheu</td><td>Consentimento (art. 7º, I)</td></tr>
+    <tr><td>Tempo de tela, modo foco, triagem de ligações, bloqueio de apps</td><td>Tempo de uso, lista de apps, notificações, contatos liberados</td><td>Consentimento (art. 7º, I)</td></tr>
+    <tr><td>Saúde, treinos e corrida</td><td>Dados do Health Connect, avisos de academias, localização durante a corrida</td><td>Consentimento específico e destacado (art. 11, I, para dados de saúde; art. 7º, I, para o restante)</td></tr>
+    <tr><td>Agenda</td><td>Agendas e eventos</td><td>Consentimento (art. 7º, I)</td></tr>
+    <tr><td>Conexão com bancos (Open Finance)</td><td>Contas, saldos e transações</td><td>Consentimento (art. 7º, I) e execução de contrato (art. 7º, V)</td></tr>
+    <tr><td>Recursos com IA (quando liberados)</td><td>Os dados descritos na seção 2.13</td><td>Consentimento (art. 7º, I; art. 11, I, para as respostas de saúde do questionário de treino)</td></tr>
+      <tr><td>Rastreadores privados (ciclo menstrual e recaída)</td><td>Os dados descritos na seção 2.14</td><td>Consentimento específico e destacado (art. 11, I)</td></tr>
+    <tr><td>Estatísticas anônimas de uso e sugestões</td><td>Os dados descritos na seção 13</td><td>Legítimo interesse (art. 7º, IX), com opção de desligar</td></tr>
+    <tr><td>Segurança, prevenção de abuso e registros de acesso</td><td>Dados técnicos (IP, data e hora)</td><td>Legítimo interesse (art. 7º, IX) e obrigação legal (art. 7º, II, Marco Civil da Internet)</td></tr>
+    <tr><td>Responder pedidos e cumprir a lei</td><td>E-mail e dados do pedido</td><td>Obrigação legal (art. 7º, II) e exercício de direitos (art. 7º, VI)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Antes de cada permissão sensível, o app mostra uma explicação e registra quando você aceitou. Você pode retirar o consentimento a qualquer momento: desligando o recurso no app ou removendo a permissão nas configurações do Android. Isso não afeta o que foi feito antes.</p>
+
+<h2 id="onde">5. Onde os dados ficam</h2>
+<ul>
+  <li><b>No seu aparelho:</b> tudo o que você usa no app fica na área privada do Omegis, que outros apps não acessam. O Omegis não entra no backup automático do Android/Google.</li>
+  <li><b>Na nuvem (só com conta):</b> os dados do app são guardados no <b>Supabase</b>, em servidores que podem ficar fora do Brasil (ver seção 7), em uma linha que só a sua conta consegue ler e gravar. O tempo de uso do PC vai em outra tabela, também protegida por conta (ou cifrado junto com os seus dados, se o cofre estiver ligado).</li>
+  <li><b>No PC:</b> a sessão da conta fica protegida pelo Windows (DPAPI) na pasta do usuário.</li>
+  <li><b>Arquivos de backup</b> que você exporta ficam onde você salvar. O backup criptografado só abre com a senha que você escolher.</li>
+</ul>
+<p><b>O que sobe para a nuvem:</b> com a conta conectada, os dados do app são enviados automaticamente alguns segundos depois de cada mudança. Isso inclui, quando você usa esses recursos: transações (as criadas a partir de avisos de banco levam o texto do aviso por até 4 dias; depois ficam só o nome da pessoa do Pix, os 4 últimos dígitos do cartão, quando aparecem, e um código do aviso), dados do Health Connect e do sono, trajetos de corrida, tempo de tela e do PC, dados de estudo, contatos liberados no foco e o registro dos seus aceites. Não sobem: sua sessão de login, a senha e a chave do cofre, o histórico de avisos lidos do aparelho, os rastreadores privados (seção 2.14) e, sem o cofre, as suas credenciais da Pluggy. O sono fica fora da nuvem se você desligar essa opção em Ajustes.</p>
+
+<h2 id="compartilhamento">6. Com quem compartilhamos</h2>
+<p>Só com empresas que nos ajudam a prestar o serviço (operadores), e apenas o necessário:</p>
+<div class="tbl">
+<table>
+  <thead><tr><th>Quem</th><th>Para quê</th><th>Quando</th></tr></thead>
+  <tbody>
+    <tr><td><b>Supabase</b></td><td>Login, banco de dados e servidor da sincronização, da exclusão de conta, das estatísticas anônimas e dos recursos com IA</td><td>Sincronização: só se você entrar com uma conta. Estatísticas: enquanto estiverem ligadas</td></tr>
+    <tr><td><b>Google</b></td><td>Login com Google e foto de perfil</td><td>Só se você entrar com Google</td></tr>
+    <tr><td><b>Anthropic</b> (Claude)</td><td>Recursos com IA (seção 2.13), identificado só por código; e, opcionalmente, agrupar em temas as sugestões e buscas sem resultado já limpas (seção 13), sem identificar ninguém</td><td>Recursos: só quando liberados e você usar, com consentimento. Temas: só se essa etapa do relatório interno for usada</td></tr>
+    <tr><td><b>Pluggy</b> e o seu banco</td><td>Conexão com bancos via Open Finance</td><td>Só se você conectar um banco</td></tr>
+    <tr><td><b>GitHub</b></td><td>Download de imagens públicas de exercícios (não recebe dados seus, só o IP) e hospedagem deste site</td><td>Ao ver exercícios sem imagem guardada ou visitar este site</td></tr>
+    <tr><td><b>Resend</b></td><td>Envio, só para nós, de um resumo semanal das estatísticas anônimas e das sugestões</td><td>Se o resumo por e-mail estiver ativo</td></tr>
+    <tr><td><b>Google Play</b></td><td>Pagamento, se houver plano pago (não recebemos dados do seu cartão)</td><td>Só se você assinar</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Também podemos fornecer dados a autoridades quando a lei ou uma ordem judicial exigir. Com o Cofre ligado, os dados guardados na nuvem estão cifrados e não podemos lê-los nem entregá-los legíveis.</p>
+
+<h2 id="internacional">7. Transferência internacional</h2>
+<p>Supabase (banco de dados, login e servidor), Google (login), Anthropic (IA, quando liberada), Resend (resumo interno por e-mail) e GitHub (imagens de exercícios e hospedagem deste site, que registra o IP de quem visita) são empresas com sede fora do Brasil, e o tratamento pode ocorrer em outros países, principalmente nos Estados Unidos. Essas transferências seguem o art. 33 da LGPD, com base nas cláusulas contratuais e garantias oferecidas por esses provedores. A Pluggy é uma empresa brasileira.</p>
+
+<h2 id="retencao">8. Por quanto tempo guardamos</h2>
+<ul>
+  <li><b>No aparelho:</b> até você apagar os itens, usar "Sair e apagar" ou desinstalar o app. O histórico de avisos lidos fica só no aparelho, por até 14 dias.</li>
+  <li><b>Na nuvem:</b> enquanto sua conta existir. O texto dos avisos de banco guardado nas transações é apagado depois de 4 dias. Ao excluir a conta, os dados são apagados na hora dos nossos bancos de dados; cópias de segurança automáticas do provedor podem manter dados por um período curto, até serem substituídas.</li>
+  <li><b>Estatísticas anônimas:</b> até 400 dias; sugestões escritas, até 2 anos (seção 13).</li>
+  <li><b>Registros técnicos de acesso:</b> pelo prazo exigido pelo Marco Civil da Internet (6 meses) ou pelo prazo de retenção do provedor, o que for maior.</li>
+  <li><b>Pedidos por e-mail:</b> guardamos a conversa pelo tempo necessário para comprovar que atendemos o pedido.</li>
+</ul>
+
+<h2 id="seguranca">9. Segurança</h2>
+<ul>
+  <li>Toda comunicação com a internet usa HTTPS.</li>
+  <li>Na nuvem, cada conta só lê e grava a própria linha (proteção por conta, RLS).</li>
+  <li><b>Cofre criptografado</b> (recomendado): os dados são cifrados no aparelho com AES-256-GCM, com chave derivada da sua senha (PBKDF2-SHA256, 310 mil iterações), antes de ir para a nuvem. A senha nunca sai do aparelho e não pode ser recuperada por ninguém.</li>
+  <li><b>Bloqueio do app</b> com digital, rosto ou PIN do aparelho.</li>
+  <li><b>Conexão com o PC:</b> pareamento por código, troca de chaves ECDH e mensagens cifradas (AES-256) e assinadas (HMAC-SHA256); a chave fica protegida pelo Android Keystore. Só funciona no Wi-Fi, com o app aberto.</li>
+  <li>A conexão com bancos abre em uma tela isolada, sem acesso aos dados do app.</li>
+  <li>Backup exportado pode ser protegido com senha (mesma criptografia do cofre).</li>
+</ul>
+<p>Nenhum sistema é 100% seguro. Se houver um incidente de segurança que possa trazer risco ou dano relevante a você, avisaremos você e a ANPD, como manda a LGPD.</p>
+
+<h2 id="notificacoes">10. Leitura de notificações</h2>
+<p>O Omegis usa o acesso às notificações do Android para as coisas abaixo, e só depois que você permite nas configurações do aparelho:</p>
+<ol>
+  <li><b>Gastos e entradas automáticos.</b> Você escolhe de quais apps (bancos, carteiras digitais, apps de compra) o Omegis pode ler avisos com valores. De cada aviso desses o app tira valor, loja ou pessoa, hora e app para criar a transação. O texto do aviso fica junto da transação por até 4 dias (para você conferir) e depois é apagado; ficam só o nome da pessoa (em Pix), os 4 últimos dígitos do cartão, quando aparecem, e um código do aviso para evitar duplicatas. Com conta, a transação sincroniza com a nuvem (seção 5). Apps de mensagens, SMS, redes sociais e e-mail ficam de fora, a não ser que você mesmo marque um deles (por exemplo, o app de SMS, se o seu banco avisa por SMS). Quando um app que <b>não</b> está na sua lista mostra um valor em reais, guardamos só o nome dele, quantas vezes isso aconteceu e quando, para sugerir que você o adicione; o texto do aviso não é guardado.</li>
+  <li><b>Treinos de academia.</b> Avisos de apps de academia (TotalPass, Wellhub/Gympass, Smart Fit e parecidos) viram check-ins e aulas na sua agenda de treinos.</li>
+  <li><b>Modo foco.</b> Durante uma sessão de foco, o app decide quais avisos adiar (ver 2.5). Nada do conteúdo é guardado.</li>
+</ol>
+<p>Você pode tirar a permissão a qualquer momento em Configurações do Android → Notificações → Acesso a notificações, ou mudar a lista de apps em Ajustes → Finanças → Apps de banco lidos. Revogar o aceite no app (Ajustes → Dados &amp; Privacidade → Privacidade) também faz o Omegis parar de guardar e de usar esses avisos.</p>
+
+<p><b>Modo Estudante (opcional, desligado por padrão).</b> Se você ligar, o Omegis pode ler, <b>só no celular</b>, os avisos dos apps de estudo que você escolher (portal da escola, Google Classroom, Moodle, bancos de questões) para registrar notas, provas, prazos, faltas e questões resolvidas; o texto do aviso nunca sai do aparelho, fica no máximo 7 dias para você revisar e depois é apagado, e guardamos só matéria, tipo, data e números (que sincronizam com a sua conta). Com a sua permissão, ele também lê <b>em modo só leitura</b> as agendas do celular que você marcar (ou um link de calendário ICS que você colar, guardado só neste aparelho e baixado do site que você indicou) para achar aulas e provas: o Omegis nunca cria, altera nem apaga eventos nessas agendas, e do evento ficam só matéria, tipo, data, horário e sala. Não pedimos senha da escola nem acessamos o portal por você.</p>
+
+<h2 id="saude">11. Dados de saúde (Health Connect)</h2>
+<p>Se você permitir, o Omegis <b>só lê</b> dados do Health Connect (incluindo os que o Samsung Health ou o seu relógio enviam para ele): passos, distância, exercícios, velocidade, frequência cardíaca, sono, calorias ativas e totais, peso, altura e gordura corporal. O Omegis <b>não grava</b> nada no Health Connect.</p>
+<p><b>Para que usamos:</b> mostrar sua atividade, sono e composição corporal, transformar exercícios em treinos e corridas e completar missões automáticas (por exemplo, "10 mil passos").</p>
+<div class="box">
+  <p><b>Uso limitado.</b> O uso das informações recebidas do Health Connect segue as <a href="https://support.google.com/googleplay/android-developer/answer/12991134">regras do Google Play para permissões de saúde (Health Connect)</a>, incluindo os requisitos de uso limitado. Em especial:</p>
+  <ul>
+    <li>os dados de saúde são usados só para os recursos acima, que você vê no app;</li>
+    <li>não são usados para publicidade nem para anúncios personalizados;</li>
+    <li>não são vendidos nem repassados a corretores de dados;</li>
+    <li>não são usados para decisões de crédito, empréstimo, seguro ou emprego;</li>
+    <li>não são lidos por pessoas, exceto (a) com o seu consentimento expresso, (b) quando necessário por segurança, (c) para cumprir a lei, ou (d) de forma agregada e anonimizada para operações internas.</li>
+  </ul>
+</div>
+<p>Os dados lidos ficam no aparelho e, se você tiver conta, são sincronizados com a <b>sua</b> conta (resumos por dia e sessões de exercício) para aparecer nos seus outros aparelhos, cifrados se o cofre estiver ligado. Em Ajustes você pode guardar o <b>sono</b> só no celular (fora da nuvem e do PC). Os dados do Health Connect nunca são enviados à IA. Para revogar: Configurações do Android → Health Connect → Permissões do app → Omegis.</p>
+
+<h2 id="permissoes">12. Permissões do Android</h2>
+<p>Nenhuma permissão sensível é pedida na instalação: o app explica e pede cada uma só quando você liga o recurso.</p>
+<div class="tbl">
+<table>
+  <thead><tr><th>Permissão</th><th>Para quê</th></tr></thead>
+  <tbody>
+    <tr><td>Acesso às notificações</td><td>Gastos automáticos, treinos de academia e modo foco (seção 10)</td></tr>
+    <tr><td>Acesso ao uso</td><td>Tempo de tela por app</td></tr>
+    <tr><td>Lista de apps instalados</td><td>Mostrar nomes e ícones e escolher apps no modo foco e no tempo de tela</td></tr>
+    <tr><td>Health Connect (só leitura)</td><td>Atividade, sono, treinos e composição corporal (seção 11)</td></tr>
+    <tr><td>Localização precisa (só com a corrida aberta)</td><td>Medir a corrida com GPS</td></tr>
+    <tr><td>Agenda (ler e gravar)</td><td>Mostrar seus eventos e registrar missões/treinos na agenda escolhida</td></tr>
+    <tr><td>Contatos</td><td>Reconhecer favoritos e contatos liberados no modo foco</td></tr>
+    <tr><td>Triagem de chamadas</td><td>Silenciar ligações fora da lista durante o foco</td></tr>
+    <tr><td>Sobrepor a outros apps</td><td>Tela "Volte ao foco" ao abrir um app bloqueado</td></tr>
+    <tr><td>Notificações</td><td>Lembretes, foco, corrida e sons em andamento</td></tr>
+    <tr><td>Biometria</td><td>Bloqueio do app e dos widgets</td></tr>
+    <tr><td>Wi-Fi e rede local</td><td>Encontrar e conectar o Omegis para PC na mesma rede</td></tr>
+    <tr><td>Alarmes, iniciar com o aparelho, manter tela ativa, vibrar</td><td>Disparar lembretes na hora, reagendá-los depois de reiniciar e tocar os sons de foco com a tela desligada</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="estatisticas">13. Estatísticas anônimas de uso e sugestões</h2>
+<p>Para saber o que melhorar, o app envia ao Omegis (só a nós, pelo nosso servidor no Supabase, sem ferramentas de análise de terceiros) estatísticas de uso <b>anônimas</b>, mesmo sem conta. Vem <b>ligado</b>, com um aviso na primeira vez, e você desliga quando quiser em <b>Ajustes → Dados &amp; Privacidade → "Enviar estatísticas anônimas de uso"</b>. Ao desligar, nada mais é enviado e a fila guardada no aparelho é apagada na hora. Base legal: legítimo interesse (LGPD, art. 7º, IX), com opção de recusa.</p>
+<ul>
+  <li><b>O que vai:</b> um código aleatório da instalação (não é a sua conta, não tem e-mail e muda se você desligar e religar); versão do app, tipo de aparelho (Android, PC ou notebook), idioma, país do idioma e plano; por dia, quantas vezes cada tela ou botão foi usado; quais recursos estão ligados (só "ligado/desligado"; os rastreadores privados aparecem como um único "algum rastreador privado ligado", sem dizer qual); erros do app (a parte do app e a mensagem, sem números, textos entre aspas, e-mails ou links); o que você digita nas buscas de <b>exercícios</b> e de <b>apps</b> e se a busca não achou nada; e os <b>nomes</b> de categorias e missões que você criou. Esses textos são limpos antes de sair do aparelho: números, e-mails, telefones e links são removidos e textos com mais de 40 caracteres são descartados.</li>
+  <li><b>O que nunca vai:</b> valores, lojas, contas, avisos de bancos, buscas de transações, dados de saúde, sono ou corpo, nada da área privada (ciclo, recaída e outros rastreadores), diário, notas de estudo, seu nome, e-mail ou o identificador da sua conta.</li>
+  <li><b>Quando:</b> no máximo uma vez por dia, com os dias já encerrados. Sem internet, fica numa fila pequena no aparelho.</li>
+  <li><b>Sugestões ("O que está faltando no Omegis?"):</b> só são enviadas quando você escreve e confirma o envio, mesmo com as estatísticas desligadas (nesse caso, com um código descartável). Vão o texto (até 1000 caracteres, sem e-mails, links ou sequências longas de números), a versão e o idioma do app. Não escreva dados pessoais.</li>
+  <li><b>Como usamos:</b> só em relatórios agregados para o desenvolvimento do app. Nomes e buscas só aparecem nos relatórios quando vistos em pelo menos 3 instalações diferentes. Um resumo semanal com esses números e as sugestões recentes pode ser enviado por e-mail só para nós, pelo serviço Resend. Opcionalmente, as sugestões e buscas sem resultado (já limpas) podem ser agrupadas em temas por IA (Anthropic), sem identificar ninguém.</li>
+  <li><b>Por quanto tempo:</b> contadores e termos até 400 dias; sugestões até 2 anos. Não vendemos nem compartilhamos esses dados. O endereço IP não é gravado junto com as estatísticas: é usado só para limitar abusos (fica na memória do servidor por até 1 hora) e aparece nos registros técnicos do provedor (seção 2.12).</li>
+</ul>
+
+<h2 id="direitos">14. Seus direitos</h2>
+<p>Pelo art. 18 da LGPD, você pode pedir a qualquer momento:</p>
+<ul>
+  <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+  <li>correção de dados incompletos, errados ou desatualizados;</li>
+  <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei;</li>
+  <li>portabilidade dos dados;</li>
+  <li>eliminação dos dados tratados com base no seu consentimento;</li>
+  <li>informação sobre com quem compartilhamos seus dados;</li>
+  <li>informação sobre a possibilidade de não dar consentimento e o que acontece se você não der;</li>
+  <li>revogação do consentimento;</li>
+  <li>revisão de decisões tomadas só por meios automatizados (o Omegis não toma decisões desse tipo que afetem seus interesses).</li>
+</ul>
+<p><b>Como exercer:</b> grande parte você faz direto no app: ver e editar tudo, exportar um backup (Ajustes → Dados &amp; Privacidade → Exportar backup criptografado), desligar recursos e excluir a conta. Para o resto, escreva para <a href="mailto:omegisapp@gmail.com">omegisapp@gmail.com</a> a partir do e-mail da sua conta. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd">gov.br/anpd</a>.</p>
+
+<h2 id="excluir">15. Como excluir a conta</h2>
+<ul>
+  <li><b>No app:</b> Ajustes → Perfil &amp; Conta → <b>Excluir conta</b>. Seu login, seus dados na nuvem (incluindo o tempo de uso do PC, o registro de plano e as contagens de uso da IA) e os dados daquele aparelho são apagados na hora.</li>
+  <li><b>Sem o app:</b> siga as instruções na página <a href="excluir-conta.html">Excluir conta</a>.</li>
+</ul>
+<p>Em outros aparelhos, os dados locais são apagados ao desinstalar o app ou ao usar "Sair e apagar". As estatísticas anônimas (seção 13) não são ligadas à sua conta e, por isso, não têm como ser localizadas e apagadas junto com ela.</p>
+
+<h2 id="criancas">16. Idade mínima</h2>
+<p>O Omegis é destinado a maiores de <b>18 anos</b>, porque trata finanças pessoais e dados de saúde. Não coletamos dados de crianças e adolescentes de propósito. Se você souber que um menor está usando o app com conta, fale com a gente para apagarmos os dados.</p>
+
+<h2 id="mudancas">17. Mudanças nesta política</h2>
+<p>Podemos atualizar esta política quando o app mudar. A data no topo sempre mostra a versão em vigor. Se a mudança for importante (por exemplo, um novo uso de dados ou um novo parceiro), avisaremos no app antes de ela valer e, quando a lei exigir, pediremos o seu consentimento de novo.</p>
+
+<h2 id="contato">18. Contato</h2>
+<p>Dúvidas, pedidos ou reclamações sobre privacidade: <a href="mailto:omegisapp@gmail.com">omegisapp@gmail.com</a>.<br>
+Responsável: Omegis.</p>
+
+<footer>
+  <p>Omegis · <a href="index.html">Início</a> · <a href="excluir-conta.html">Excluir conta</a></p>
+</footer>
+
+</div>
+</body>
+</html>
